@@ -1,36 +1,48 @@
-"""Run a synthetic tour and a later lookup using separate connections."""
+"""Scripted resident decisions. No live camera, audio or network requests."""
 
-import sqlite3
-from contextlib import closing
+import json
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from appliances import capture, evidence, prepare
+from larissa.session import reminder, session
+from larissa.vision import Scan
 
 
-def main():
-    with TemporaryDirectory() as folder:
-        path = Path(folder) / "tour.db"
-        fridge = ("demo-home", "kitchen-fridge")
-        with closing(sqlite3.connect(path)) as db:
-            prepare(db)
-            for label, confirmed in [
-                ("Model: K-4?", False),
-                ("Model: K-42", False),
-                ("Model: K-42", True),
-                ("Model: K-42", True),
-                ("Model: K-43", True),
-            ]:
-                result = capture(db, *fridge, label, confirmed=confirmed)
-                print(f"{label:14} → {result.value}")
+def replay(folder):
+    target = ("oak", "kitchen")
+    with session(folder) as run:
+        for confidence in (0.57, 0.98):
+            scan = Scan(text="MODEL: K-42", confidence=confidence)
+            result = run.scan(*target, scan)
+            yield {
+                "confidence": confidence,
+                **{k: v for k, v in result.items() if k != "ticket"},
+            }
 
-        print("\nLater, after reopening the database")
-        with closing(sqlite3.connect(path)) as db:
-            for symptom in ("click", "rattle"):
-                hit = evidence(db, *fridge, symptom)
-                answer = " — ".join(hit) if hit else "No matching passage"
-                print(f"{symptom:14} → {answer}")
+    with session(folder) as run:
+        decision = run.resume(result["ticket"], True)
+        yield {
+            "resident": "approved",
+            "status": decision["status"],
+            "trace": decision["trace"],
+        }
+
+    with session(folder) as run:
+        for question in ("Why is my fridge clicking?", "Rattle?"):
+            yield {
+                "elapsed": "six months (simulated)",
+                "question": question,
+                **run.ask(*target, question),
+            }
+        yield {
+            "proposed follow-up": reminder(
+                date(2026, 7, 1), date(2026, 9, 30), consent=True, issue_open=True
+            )
+        }
 
 
 if __name__ == "__main__":
-    main()
+    with TemporaryDirectory() as folder:
+        for event in replay(Path(folder)):
+            print(json.dumps(event, ensure_ascii=False))
