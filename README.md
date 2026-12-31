@@ -22,7 +22,7 @@ The guided tour turns a camera observation into structured appliance memory. Lar
 
 The recorded model narrows the lookup to the right manual. In the illustrated example, a K–42 guide mentions a click before ice drops; that is useful evidence, not a diagnosis. When the evidence does not support an answer, the assistant abstains.
 
-![A model-specific lookup returns a cited passage, while an unmatched question returns no evidence](media/lookup.gif)
+![A question passes through remembered appliance identity to a model-specific cited passage, or no evidence when unmatched](media/lookup.gif)
 
 ### Before you even ask
 
@@ -79,7 +79,7 @@ flowchart LR
 | Capture | [Pydantic scan boundary](larissa/vision.py), confidence gate, strict synthetic model format |
 | Orchestration | [LangGraph state machine](larissa/graph.py), interrupt/resume, SQLite checkpoints |
 | Memory | [Repository](larissa/memory.py), [SQL schema](migrations/001_inventory.sql), idempotent and conflict-safe writes; SQLite default with optional PostgreSQL |
-| Retrieval | [Inspectible sparse-vector index](larissa/retrieval.py), model filter, cosine threshold, ambiguity abstention and citations |
+| Retrieval | [Inspectable sparse-vector index](larissa/retrieval.py), model filter, cosine threshold, ambiguity abstention and citations |
 | API / voice | [FastAPI routes](larissa/api.py), JSON validation, [streaming caption adapter](larissa/voice.py) |
 | Observability | [Session trace](larissa/session.py), [deterministic replay](demo.py), [evaluation fixtures](evaluations/cases.json) |
 | CI | [Reference checks](.github/workflows/checks.yml), pytest, retrieval replay, trace comparison and lint |
