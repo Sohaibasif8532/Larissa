@@ -1,0 +1,6 @@
+{"confidence": 0.57, "status": "retake", "model": null, "trace": ["inspect"]}
+{"confidence": 0.98, "status": "confirm", "model": "K-42", "trace": ["inspect", "__interrupt__"]}
+{"resident": "approved", "status": "saved", "trace": ["confirm", "persist"]}
+{"elapsed": "six months (simulated)", "question": "Why is my fridge clicking?", "model": "K-42", "citation": "K-42 §2", "answer": "A click can precede ice release."}
+{"elapsed": "six months (simulated)", "question": "Rattle?", "model": "K-42", "citation": null, "answer": "No matching passage"}
+{"proposed follow-up": "Check warranty terms before paying for repair."}
