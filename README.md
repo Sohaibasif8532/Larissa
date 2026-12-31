@@ -14,8 +14,6 @@ Six months later, when the refrigerator makes an unfamiliar sound, Larissa alrea
 
 The guided tour turns a camera observation into structured appliance memory. Larissa asks for a clearer label when needed and confirms the model before saving it.
 
-![A simulated low-confidence scan leads to a retake, model confirmation and persistence](media/routing.gif)
-
 ### Six months later
 
 ![A question about a noisy refrigerator brings back its remembered model](media/recall.gif)
@@ -90,6 +88,10 @@ The public tests exercise invalid and ambiguous model labels, low-confidence ret
 
 The reference uses deterministic sparse vectors, not a hosted LLM or a pgvector retrieval service. The figures from historical private development are not represented as public test results.
 
----
+<p align="center">
+  <a href="https://sohaibasif-com.vercel.app/">
+    <img src="media/sohaib-stack.png" alt="Sohaib Asif — Larissa technology stack: Claude, LangGraph, LangChain, Python, PostgreSQL, pgvector, React, Railway, CodeRabbit" width="640" />
+  </a>
+</p>
 
 [Sohaib Asif](https://sohaibasif-com.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/bysohaib/) · [GitHub](https://github.com/Sohaibasif8532)
