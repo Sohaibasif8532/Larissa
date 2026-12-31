@@ -4,13 +4,19 @@ Larissa is a voice and vision home assistant that learns which appliances you ow
 
 Six months later, you hear a clicking sound in the kitchen. You can ask, “Why is my fridge making that noise?” Larissa can use the model it recorded to look up what the manufacturer says about that sound, even if you’ve long since misplaced the manual.
 
+![A cutaway kitchen introduces the guided home tour](media/tour.gif)
+
 ### One walk through the kitchen
 
 You show Larissa the fridge. It guides you to the manufacturer’s label and captures the model details. That small step saves you from hunting for the label again when something goes wrong.
 
+![A question about a noisy fridge brings back the example K–42 model and its manual](media/recall.gif)
+
 ### “Why is my fridge making that noise?”
 
 The model number narrows the search to guidance for your appliance. In this example, Larissa can look up what the K–42 manual says about normal operating sounds. The model helps identify the right manual. The sound alone can’t establish a diagnosis.
+
+![Illustration of a proposed phone alert about possible warranty coverage](media/warranty.gif)
 
 ### Could Larissa follow up first?
 
