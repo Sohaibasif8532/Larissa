@@ -90,7 +90,7 @@ The reference uses deterministic sparse vectors, not a hosted LLM or a pgvector 
 
 <p align="center">
   <a href="https://sohaibasif-com.vercel.app/">
-    <img src="media/sohaib-stack.png" alt="Sohaib Asif — Larissa technology stack: Claude, LangGraph, LangChain, Python, PostgreSQL, pgvector, React, Railway, CodeRabbit" width="640" />
+    <img src="media/sohaib-stack.gif" alt="Sohaib Asif — Larissa technology stack: Claude, LangGraph, LangChain, Python, PostgreSQL, pgvector, React, Railway, CodeRabbit" width="640" />
   </a>
 </p>
 
