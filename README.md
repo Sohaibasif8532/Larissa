@@ -14,15 +14,13 @@ Six months later, when the refrigerator makes an unfamiliar sound, Larissa alrea
 
 The guided tour turns a camera observation into structured appliance memory. Larissa asks for a clearer label when needed and confirms the model before saving it.
 
-![A simulated low-confidence scan leads to a retake, model confirmation and persistence](media/routing.gif)
-
 ### Six months later
 
 ![A question about a noisy refrigerator brings back its remembered model](media/recall.gif)
 
 The recorded model narrows the lookup to the right manual. In the illustrated example, a K–42 guide mentions a click before ice drops; that is useful evidence, not a diagnosis. When the evidence does not support an answer, the assistant abstains.
 
-![A model-specific lookup returns a cited passage, while an unmatched question returns no evidence](media/lookup.gif)
+![A question passes through remembered appliance identity to a model-specific cited passage, or no evidence when unmatched](media/lookup.gif)
 
 ### Before you even ask
 
@@ -79,7 +77,7 @@ flowchart LR
 | Capture | [Pydantic scan boundary](larissa/vision.py), confidence gate, strict synthetic model format |
 | Orchestration | [LangGraph state machine](larissa/graph.py), interrupt/resume, SQLite checkpoints |
 | Memory | [Repository](larissa/memory.py), [SQL schema](migrations/001_inventory.sql), idempotent and conflict-safe writes; SQLite default with optional PostgreSQL |
-| Retrieval | [Inspectible sparse-vector index](larissa/retrieval.py), model filter, cosine threshold, ambiguity abstention and citations |
+| Retrieval | [Inspectable sparse-vector index](larissa/retrieval.py), model filter, cosine threshold, ambiguity abstention and citations |
 | API / voice | [FastAPI routes](larissa/api.py), JSON validation, [streaming caption adapter](larissa/voice.py) |
 | Observability | [Session trace](larissa/session.py), [deterministic replay](demo.py), [evaluation fixtures](evaluations/cases.json) |
 | CI | [Reference checks](.github/workflows/checks.yml), pytest, retrieval replay, trace comparison and lint |
@@ -90,6 +88,10 @@ The public tests exercise invalid and ambiguous model labels, low-confidence ret
 
 The reference uses deterministic sparse vectors, not a hosted LLM or a pgvector retrieval service. The figures from historical private development are not represented as public test results.
 
----
+<p align="center">
+  <a href="https://sohaibasif-com.vercel.app/">
+    <img src="media/sohaib-stack.gif" alt="Sohaib Asif — Larissa technology stack: Claude, LangGraph, LangChain, Python, PostgreSQL, pgvector, React, Railway, CodeRabbit" width="640" />
+  </a>
+</p>
 
 [Sohaib Asif](https://sohaibasif-com.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/bysohaib/) · [GitHub](https://github.com/Sohaibasif8532)
